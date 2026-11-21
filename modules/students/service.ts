@@ -16,6 +16,7 @@ const studentSelect = {
   id: true,
   fullName: true,
   phone: true,
+  guardianName: true,
   status: true,
   customPrice: true,
   createdAt: true,
@@ -121,6 +122,7 @@ export async function createStudent(input: StudentFormInput, typedPassword?: str
             create: {
               fullName: input.fullName,
               phone: input.phone,
+              guardianName: input.guardianName,
               customPrice: input.customPrice,
               defaultGroupId: input.defaultGroupId,
               status: "ACTIVE",
@@ -197,6 +199,7 @@ export async function updateStudent(id: string, input: StudentFormInput): Promis
           userId: true,
           fullName: true,
           phone: true,
+          guardianName: true,
           customPrice: true,
           defaultGroupId: true,
           user: { select: { email: true, username: true } },
@@ -213,6 +216,7 @@ export async function updateStudent(id: string, input: StudentFormInput): Promis
         data: {
           fullName: input.fullName,
           phone: input.phone,
+          guardianName: input.guardianName,
           customPrice: input.customPrice,
           defaultGroupId: input.defaultGroupId,
         },
@@ -233,6 +237,7 @@ export async function updateStudent(id: string, input: StudentFormInput): Promis
           before: {
             fullName: current.fullName,
             phone: current.phone,
+            guardianName: current.guardianName,
             email: current.user.email,
             username: current.user.username,
             customPrice: current.customPrice,

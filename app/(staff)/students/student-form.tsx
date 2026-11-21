@@ -46,6 +46,13 @@ export function StudentForm({
         errors={state.fieldErrors?.phone}
       />
       <FormField
+        label="Veli adı"
+        name="guardianName"
+        defaultValue={values.guardianName}
+        errors={state.fieldErrors?.guardianName}
+        hint="İsteğe bağlı."
+      />
+      <FormField
         label="E-posta"
         name="email"
         type="email"

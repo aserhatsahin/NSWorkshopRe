@@ -128,6 +128,7 @@ async function StudentList({ searchParams }: { searchParams: SearchParams }) {
                     <span className="text-sm text-muted">
                       {[
                         student.defaultGroup && formatGroupName(student.defaultGroup),
+                        student.guardianName && `Veli: ${student.guardianName}`,
                         student.phone,
                         student.user.email ?? student.user.username,
                       ]

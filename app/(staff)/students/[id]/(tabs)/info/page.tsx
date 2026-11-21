@@ -84,6 +84,7 @@ async function StudentInfo({ params }: StudentInfoPageProps) {
           initialValues={{
             fullName: student.fullName,
             phone: student.phone ?? "",
+            guardianName: student.guardianName ?? "",
             email: student.user.email ?? "",
             username: student.user.username ?? "",
             defaultGroupId: currentGroup?.id ?? "",

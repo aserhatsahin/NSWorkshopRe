@@ -18,6 +18,11 @@ const optionalPhone = z.preprocess(
   z.string().trim().max(30, "Telefon en fazla 30 karakter olabilir.").nullable(),
 );
 
+const optionalGuardianName = z.preprocess(
+  emptyToNull,
+  z.string().trim().max(120, "Veli adı en fazla 120 karakter olabilir.").nullable(),
+);
+
 const optionalEmail = z.preprocess(
   emptyToNull,
   z.email("Geçerli bir e-posta gir.").trim().toLowerCase().nullable(),
@@ -43,6 +48,7 @@ const optionalGroupId = z.preprocess(emptyToNull, z.string().max(40).nullable())
 export const studentFormSchema = z.object({
   fullName,
   phone: optionalPhone,
+  guardianName: optionalGuardianName,
   email: optionalEmail,
   username: optionalUsername,
   customPrice: optionalPrice,

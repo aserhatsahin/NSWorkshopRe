@@ -26,6 +26,7 @@ function readStudentForm(formData: FormData) {
   return studentFormSchema.safeParse({
     fullName: formData.get("fullName"),
     phone: formData.get("phone"),
+    guardianName: formData.get("guardianName"),
     email: formData.get("email"),
     username: formData.get("username"),
     customPrice: formData.get("customPrice"),

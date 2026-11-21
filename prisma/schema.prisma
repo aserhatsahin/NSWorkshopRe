@@ -90,6 +90,9 @@ model StudentProfile {
   fullName String
   phone    String?
 
+  // Öğrencilerin çoğu çocuk; iletişim çoğunlukla veliyle kurulur.
+  guardianName String?
+
   status StudentStatus @default(PENDING)
 
   defaultGroupId String?
