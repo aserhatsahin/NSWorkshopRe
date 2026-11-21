@@ -4,6 +4,7 @@ import type { AuditAction } from "./service";
 export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   STUDENT_REGISTERED: "Öğrenci kendi kaydını oluşturdu",
   STUDENT_CREATED: "Öğrenci eklendi",
+  STUDENT_IMPORTED: "Öğrenci eski sistemden aktarıldı",
   STUDENT_UPDATED: "Öğrenci bilgileri güncellendi",
   STUDENT_APPROVED: "Öğrenci kaydı onaylandı",
   STUDENT_STATUS_CHANGED: "Öğrenci durumu değişti",
@@ -39,7 +40,7 @@ export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
 export const AUDIT_CATEGORIES = {
   students: {
     label: "Öğrenci",
-    actions: ["STUDENT_REGISTERED", "STUDENT_CREATED", "STUDENT_UPDATED", "STUDENT_APPROVED", "STUDENT_STATUS_CHANGED", "STUDENT_PASSWORD_SET", "STUDENT_PHOTO_UPDATED", "STUDENT_PHOTO_REMOVED", "STUDENT_DELETED"],
+    actions: ["STUDENT_REGISTERED", "STUDENT_CREATED", "STUDENT_IMPORTED", "STUDENT_UPDATED", "STUDENT_APPROVED", "STUDENT_STATUS_CHANGED", "STUDENT_PASSWORD_SET", "STUDENT_PHOTO_UPDATED", "STUDENT_PHOTO_REMOVED", "STUDENT_DELETED"],
   },
   lessons: {
     label: "Dönem ve yoklama",
@@ -127,6 +128,8 @@ export function describeAudit(action: string, metadata: unknown): string | null 
     }
     case "PERIOD_CREATED":
       return joinParts([money(meta.price) && `ücret ${money(meta.price)}`]);
+    case "STUDENT_IMPORTED":
+      return joinParts([money(meta.importedDebt) && `devreden borç ${money(meta.importedDebt)}`, text(meta.note)]);
     case "PERIOD_CANCELLED": {
       const remaining = typeof meta.remainingLessons === "number" ? `işlenmemiş ${meta.remainingLessons} ders` : null;
       return joinParts([money(meta.refund) && `borçtan düşülen ${money(meta.refund)}`, remaining]);

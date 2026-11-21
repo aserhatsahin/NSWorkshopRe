@@ -10,6 +10,7 @@
     "test": "vitest run",
     "postinstall": "prisma generate",
     "db:seed": "prisma db seed",
+    "import:legacy": "tsx scripts/import-legacy.ts",
     "vercel-build": "if [ \"$VERCEL_ENV\" = \"production\" ]; then prisma migrate deploy; fi && next build"
   },
   "dependencies": {

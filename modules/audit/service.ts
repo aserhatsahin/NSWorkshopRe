@@ -3,6 +3,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 export type AuditAction =
   | "STUDENT_REGISTERED"
   | "STUDENT_CREATED"
+  | "STUDENT_IMPORTED"
   | "STUDENT_UPDATED"
   | "STUDENT_APPROVED"
   | "STUDENT_STATUS_CHANGED"

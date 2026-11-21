@@ -266,6 +266,9 @@ edebilmesi içindir; iş bittikçe güncellenir.
 - Giriş ve kayıt için veritabanı tabanlı deneme sınırı (`AuthAttempt`).
 - Yeni pano: karşılama, bugünün dersleri ve "Yapılacaklar" hatırlatmaları;
   atölye sahibine ayrıca para özeti ve en borçlu 5 öğrenci (`/overview`).
+- Öğrenciye veli adı (`StudentProfile.guardianName`).
+- Eski sistemden tek seferlik aktarım: `scripts/import-legacy.ts`
+  (`STUDENT_IMPORTED` audit kaydı; `--sifirla` deneme verisini silen tek yer).
 
 ### Kullanıcının kararını bekleyenler
 
@@ -282,8 +285,12 @@ edebilmesi içindir; iş bittikçe güncellenir.
 
 ### Sıradaki işler
 
-- Eski programdaki veriler: yerel bir PostgreSQL'de duruyor, kullanıcının o
-  bilgisayara erişimi yok. Erişim olunca şeması incelenip aktarım betiği yazılacak.
+- Eski programdaki verilerin aktarımı: betik hazır (`npm run import:legacy`,
+  bkz. docs/eski-veri-aktarimi.md). Eski program atölye bilgisayarında PHP +
+  MySQL (WAMP) ve geçişe kadar kullanılmaya devam ediyor; geçişten sonra da
+  silinmez, yedek olarak kalır. Borçlar aktarılmadan önce atölye sahibi Excel
+  kontrol listesini (2026-12-04 tarihli) dolduruyor; geçiş günü son veri
+  atölye bilgisayarından alınıp aktarım oradan yapılacak. Canlıya henüz aktarılmadı.
 - Fotoğrafın yoklama ekranına bağlanması (pano ve borçlular listesi bağlandı).
 - Pano hatırlatmalarına eklenebilecekler: grubu olmayan aktif öğrenciler,
   şifresini hâlâ değiştirmemiş öğrenciler.
